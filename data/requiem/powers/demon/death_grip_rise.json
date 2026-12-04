@@ -1,0 +1,2105 @@
+{
+  "type": "apoli:function",
+  "entity_action": {
+    "type": "apoli:if_else_list",
+    "actions": [
+      {
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/death_grip_kind",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        "action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/death_grip_kind",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:spawn_entity",
+              "entity_type": "minecraft:drowned",
+              "bientity_action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:change_resource",
+                      "resource": "requiem:demon/possession_leaving",
+                      "change": 0,
+                      "operation": "set"
+                    }
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "give",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "steal",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_max_health",
+                          "change": "max(target_max_health, 1)",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_speed",
+                          "change": "target_attribute[minecraft:generic.movement_speed]",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_armor",
+                          "change": "target_attribute[minecraft:generic.armor]",
+                          "operation": "set"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:add_to_entity_set",
+                    "set": "requiem:demon/possession_vessel"
+                  },
+                  {
+                    "type": "apoli:possess",
+                    "host_attacks": true,
+                    "end_action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:remove_from_entity_set",
+                          "set": "requiem:demon/possession_vessel"
+                        },
+                        {
+                          "type": "apoli:if_else",
+                          "condition": {
+                            "type": "apoli:actor_condition",
+                            "condition": {
+                              "type": "apoli:resource",
+                              "resource": "requiem:demon/damned_curing",
+                              "comparison": "==",
+                              "compare_to": 2
+                            }
+                          },
+                          "if_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:target_action",
+                                "action": {
+                                  "type": "apoli:execute_command",
+                                  "command": "data merge entity @s {Health:0.0f,DeathTime:19s}"
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:clear_effect",
+                                      "effect": "requiem:attrition"
+                                    },
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:attrition/level",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:apply_effect",
+                                      "effect": {
+                                        "effect": "minecraft:nausea",
+                                        "duration": 200,
+                                        "amplifier": 0,
+                                        "is_ambient": false,
+                                        "show_particles": true,
+                                        "show_icon": true
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:entity.zombie_villager.converted",
+                                      "volume": 1.0,
+                                      "pitch": 1.0,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:happy_villager"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.1,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:grant_advancement",
+                                      "advancement": "requiem:good_as_new"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:change_resource",
+                                        "resource": "requiem:soul/form",
+                                        "change": 0,
+                                        "operation": "set"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "else_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:if_else",
+                                "condition": {
+                                  "type": "apoli:target_condition",
+                                  "condition": {
+                                    "type": "apoli:health",
+                                    "comparison": "<=",
+                                    "compare_to": 0
+                                  }
+                                },
+                                "if_action": {
+                                  "type": "apoli:actor_action",
+                                  "action": {
+                                    "type": "apoli:and",
+                                    "actions": [
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:hardcore"
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:damage",
+                                          "amount": 1000000,
+                                          "damage_type": "requiem:attrition_hardcore_death"
+                                        },
+                                        "else_action": {
+                                          "type": "apoli:run_function",
+                                          "function": "requiem:attrition/add"
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:play_sound",
+                                        "sound": "minecraft:entity.vex.death",
+                                        "volume": 0.8,
+                                        "pitch": 0.6,
+                                        "category": "players"
+                                      },
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:possession_keep_inventory",
+                                          "comparison": "==",
+                                          "compare_to": 2,
+                                          "inverted": true
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "else_action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:transfer_effects",
+                                      "mode": "steal",
+                                      "copy": true
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:run_function",
+                                        "function": "requiem:attrition/apply"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:target_action",
+                                      "action": {
+                                        "type": "apoli:clear_effect",
+                                        "effect": "requiem:attrition"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:and",
+                                          "conditions": [
+                                            {
+                                              "type": "apoli:resource",
+                                              "resource": "requiem:demon/possession_leaving",
+                                              "comparison": "==",
+                                              "compare_to": 1
+                                            },
+                                            {
+                                              "type": "apoli:gamerule",
+                                              "gamerule": "requiem:possession_keep_inventory",
+                                              "comparison": "==",
+                                              "compare_to": 0
+                                            }
+                                          ]
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:if_else",
+                                      "condition": {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:reclamation"
+                                      },
+                                      "if_action": {
+                                        "type": "apoli:and",
+                                        "actions": [
+                                          {
+                                            "type": "apoli:clear_effect",
+                                            "effect": "requiem:reclamation"
+                                          },
+                                          {
+                                            "type": "apoli:play_sound",
+                                            "sound": "minecraft:block.beacon.deactivate",
+                                            "volume": 1.0,
+                                            "pitch": 0.8,
+                                            "category": "players"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:soul"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.05,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:particle.soul_escape",
+                                      "volume": 1.0,
+                                      "pitch": 1.2,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:heal",
+                                        "amount": 1000
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "apoli:actor_action",
+                          "action": {
+                            "type": "apoli:change_resource",
+                            "resource": "requiem:demon/possession_leaving",
+                            "change": 0,
+                            "operation": "set"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:trigger_cooldown",
+                          "power": "requiem:demon/possession_settle"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:block.respawn_anchor.charge",
+                          "volume": 0.7,
+                          "pitch": 1.5,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:entity.zombie_villager.converted",
+                          "volume": 0.25,
+                          "pitch": 1.8,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:root"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:first_possession"
+                        },
+                        {
+                          "type": "apoli:delay",
+                          "ticks": 2,
+                          "action": {
+                            "type": "apoli:if_else",
+                            "condition": {
+                              "type": "apoli:possessing",
+                              "bientity_condition": {
+                                "type": "apoli:target_condition",
+                                "condition": {
+                                  "type": "apoli:entity_type",
+                                  "entity_type": "minecraft:shulker"
+                                }
+                              }
+                            },
+                            "if_action": {
+                              "type": "apoli:text",
+                              "text": {
+                                "translate": "requiem.dissociation.shulker_hint",
+                                "with": [
+                                  {
+                                    "keybind": "key.sneak"
+                                  },
+                                  {
+                                    "keybind": "key.requiem.dissociation"
+                                  }
+                                ]
+                              },
+                              "bar": "actionbar",
+                              "fadein": 5,
+                              "duration": 60,
+                              "fadeout": 15
+                            },
+                            "else_action": {
+                              "type": "apoli:if_else",
+                              "condition": {
+                                "type": "apoli:and",
+                                "conditions": [
+                                  {
+                                    "type": "apoli:possessing"
+                                  },
+                                  {
+                                    "type": "apoli:or",
+                                    "conditions": [
+                                      {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:emancipation"
+                                      },
+                                      {
+                                        "type": "apoli:possessing",
+                                        "bientity_condition": {
+                                          "type": "apoli:target_condition",
+                                          "condition": {
+                                            "type": "apoli:entity_type",
+                                            "entity_type": "#requiem:possession/frictionless_hosts"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              "if_action": {
+                                "type": "apoli:text",
+                                "text": {
+                                  "translate": "requiem.dissociation.hint",
+                                  "with": [
+                                    {
+                                      "keybind": "key.requiem.dissociation"
+                                    }
+                                  ]
+                                },
+                                "bar": "actionbar",
+                                "fadein": 5,
+                                "duration": 60,
+                                "fadeout": 15
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:target_action",
+                    "action": {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "minecraft:soul"
+                      },
+                      "count": 24,
+                      "speed": 0.05,
+                      "spread": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": 0.5
+                      },
+                      "offset_y": 1.0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:entity.zombie_villager.converted",
+              "volume": 1.0,
+              "pitch": 0.6,
+              "category": "players"
+            },
+            {
+              "type": "apoli:spawn_particles",
+              "particle": {
+                "type": "minecraft:soul"
+              },
+              "count": 30,
+              "speed": 0.06,
+              "spread": {
+                "x": 0.6,
+                "y": 0.6,
+                "z": 0.6
+              },
+              "offset_y": 1.0
+            }
+          ]
+        }
+      },
+      {
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/death_grip_kind",
+          "comparison": "==",
+          "compare_to": 2
+        },
+        "action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/death_grip_kind",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:spawn_entity",
+              "entity_type": "minecraft:husk",
+              "bientity_action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:change_resource",
+                      "resource": "requiem:demon/possession_leaving",
+                      "change": 0,
+                      "operation": "set"
+                    }
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "give",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "steal",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_max_health",
+                          "change": "max(target_max_health, 1)",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_speed",
+                          "change": "target_attribute[minecraft:generic.movement_speed]",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_armor",
+                          "change": "target_attribute[minecraft:generic.armor]",
+                          "operation": "set"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:add_to_entity_set",
+                    "set": "requiem:demon/possession_vessel"
+                  },
+                  {
+                    "type": "apoli:possess",
+                    "host_attacks": true,
+                    "end_action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:remove_from_entity_set",
+                          "set": "requiem:demon/possession_vessel"
+                        },
+                        {
+                          "type": "apoli:if_else",
+                          "condition": {
+                            "type": "apoli:actor_condition",
+                            "condition": {
+                              "type": "apoli:resource",
+                              "resource": "requiem:demon/damned_curing",
+                              "comparison": "==",
+                              "compare_to": 2
+                            }
+                          },
+                          "if_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:target_action",
+                                "action": {
+                                  "type": "apoli:execute_command",
+                                  "command": "data merge entity @s {Health:0.0f,DeathTime:19s}"
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:clear_effect",
+                                      "effect": "requiem:attrition"
+                                    },
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:attrition/level",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:apply_effect",
+                                      "effect": {
+                                        "effect": "minecraft:nausea",
+                                        "duration": 200,
+                                        "amplifier": 0,
+                                        "is_ambient": false,
+                                        "show_particles": true,
+                                        "show_icon": true
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:entity.zombie_villager.converted",
+                                      "volume": 1.0,
+                                      "pitch": 1.0,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:happy_villager"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.1,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:grant_advancement",
+                                      "advancement": "requiem:good_as_new"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:change_resource",
+                                        "resource": "requiem:soul/form",
+                                        "change": 0,
+                                        "operation": "set"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "else_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:if_else",
+                                "condition": {
+                                  "type": "apoli:target_condition",
+                                  "condition": {
+                                    "type": "apoli:health",
+                                    "comparison": "<=",
+                                    "compare_to": 0
+                                  }
+                                },
+                                "if_action": {
+                                  "type": "apoli:actor_action",
+                                  "action": {
+                                    "type": "apoli:and",
+                                    "actions": [
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:hardcore"
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:damage",
+                                          "amount": 1000000,
+                                          "damage_type": "requiem:attrition_hardcore_death"
+                                        },
+                                        "else_action": {
+                                          "type": "apoli:run_function",
+                                          "function": "requiem:attrition/add"
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:play_sound",
+                                        "sound": "minecraft:entity.vex.death",
+                                        "volume": 0.8,
+                                        "pitch": 0.6,
+                                        "category": "players"
+                                      },
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:possession_keep_inventory",
+                                          "comparison": "==",
+                                          "compare_to": 2,
+                                          "inverted": true
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "else_action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:transfer_effects",
+                                      "mode": "steal",
+                                      "copy": true
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:run_function",
+                                        "function": "requiem:attrition/apply"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:target_action",
+                                      "action": {
+                                        "type": "apoli:clear_effect",
+                                        "effect": "requiem:attrition"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:and",
+                                          "conditions": [
+                                            {
+                                              "type": "apoli:resource",
+                                              "resource": "requiem:demon/possession_leaving",
+                                              "comparison": "==",
+                                              "compare_to": 1
+                                            },
+                                            {
+                                              "type": "apoli:gamerule",
+                                              "gamerule": "requiem:possession_keep_inventory",
+                                              "comparison": "==",
+                                              "compare_to": 0
+                                            }
+                                          ]
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:if_else",
+                                      "condition": {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:reclamation"
+                                      },
+                                      "if_action": {
+                                        "type": "apoli:and",
+                                        "actions": [
+                                          {
+                                            "type": "apoli:clear_effect",
+                                            "effect": "requiem:reclamation"
+                                          },
+                                          {
+                                            "type": "apoli:play_sound",
+                                            "sound": "minecraft:block.beacon.deactivate",
+                                            "volume": 1.0,
+                                            "pitch": 0.8,
+                                            "category": "players"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:soul"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.05,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:particle.soul_escape",
+                                      "volume": 1.0,
+                                      "pitch": 1.2,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:heal",
+                                        "amount": 1000
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "apoli:actor_action",
+                          "action": {
+                            "type": "apoli:change_resource",
+                            "resource": "requiem:demon/possession_leaving",
+                            "change": 0,
+                            "operation": "set"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:trigger_cooldown",
+                          "power": "requiem:demon/possession_settle"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:block.respawn_anchor.charge",
+                          "volume": 0.7,
+                          "pitch": 1.5,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:entity.zombie_villager.converted",
+                          "volume": 0.25,
+                          "pitch": 1.8,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:root"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:first_possession"
+                        },
+                        {
+                          "type": "apoli:delay",
+                          "ticks": 2,
+                          "action": {
+                            "type": "apoli:if_else",
+                            "condition": {
+                              "type": "apoli:possessing",
+                              "bientity_condition": {
+                                "type": "apoli:target_condition",
+                                "condition": {
+                                  "type": "apoli:entity_type",
+                                  "entity_type": "minecraft:shulker"
+                                }
+                              }
+                            },
+                            "if_action": {
+                              "type": "apoli:text",
+                              "text": {
+                                "translate": "requiem.dissociation.shulker_hint",
+                                "with": [
+                                  {
+                                    "keybind": "key.sneak"
+                                  },
+                                  {
+                                    "keybind": "key.requiem.dissociation"
+                                  }
+                                ]
+                              },
+                              "bar": "actionbar",
+                              "fadein": 5,
+                              "duration": 60,
+                              "fadeout": 15
+                            },
+                            "else_action": {
+                              "type": "apoli:if_else",
+                              "condition": {
+                                "type": "apoli:and",
+                                "conditions": [
+                                  {
+                                    "type": "apoli:possessing"
+                                  },
+                                  {
+                                    "type": "apoli:or",
+                                    "conditions": [
+                                      {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:emancipation"
+                                      },
+                                      {
+                                        "type": "apoli:possessing",
+                                        "bientity_condition": {
+                                          "type": "apoli:target_condition",
+                                          "condition": {
+                                            "type": "apoli:entity_type",
+                                            "entity_type": "#requiem:possession/frictionless_hosts"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              "if_action": {
+                                "type": "apoli:text",
+                                "text": {
+                                  "translate": "requiem.dissociation.hint",
+                                  "with": [
+                                    {
+                                      "keybind": "key.requiem.dissociation"
+                                    }
+                                  ]
+                                },
+                                "bar": "actionbar",
+                                "fadein": 5,
+                                "duration": 60,
+                                "fadeout": 15
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:target_action",
+                    "action": {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "minecraft:soul"
+                      },
+                      "count": 24,
+                      "speed": 0.05,
+                      "spread": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": 0.5
+                      },
+                      "offset_y": 1.0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:entity.zombie_villager.converted",
+              "volume": 1.0,
+              "pitch": 0.6,
+              "category": "players"
+            },
+            {
+              "type": "apoli:spawn_particles",
+              "particle": {
+                "type": "minecraft:soul"
+              },
+              "count": 30,
+              "speed": 0.06,
+              "spread": {
+                "x": 0.6,
+                "y": 0.6,
+                "z": 0.6
+              },
+              "offset_y": 1.0
+            },
+            {
+              "type": "apoli:grant_advancement",
+              "advancement": "requiem:i_hate_sand"
+            }
+          ]
+        }
+      },
+      {
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/death_grip_kind",
+          "comparison": "==",
+          "compare_to": 3
+        },
+        "action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/death_grip_kind",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:spawn_entity",
+              "entity_type": "minecraft:wither_skeleton",
+              "bientity_action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:change_resource",
+                      "resource": "requiem:demon/possession_leaving",
+                      "change": 0,
+                      "operation": "set"
+                    }
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "give",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "steal",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_max_health",
+                          "change": "max(target_max_health, 1)",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_speed",
+                          "change": "target_attribute[minecraft:generic.movement_speed]",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_armor",
+                          "change": "target_attribute[minecraft:generic.armor]",
+                          "operation": "set"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:add_to_entity_set",
+                    "set": "requiem:demon/possession_vessel"
+                  },
+                  {
+                    "type": "apoli:possess",
+                    "host_attacks": true,
+                    "end_action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:remove_from_entity_set",
+                          "set": "requiem:demon/possession_vessel"
+                        },
+                        {
+                          "type": "apoli:if_else",
+                          "condition": {
+                            "type": "apoli:actor_condition",
+                            "condition": {
+                              "type": "apoli:resource",
+                              "resource": "requiem:demon/damned_curing",
+                              "comparison": "==",
+                              "compare_to": 2
+                            }
+                          },
+                          "if_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:target_action",
+                                "action": {
+                                  "type": "apoli:execute_command",
+                                  "command": "data merge entity @s {Health:0.0f,DeathTime:19s}"
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:clear_effect",
+                                      "effect": "requiem:attrition"
+                                    },
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:attrition/level",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:apply_effect",
+                                      "effect": {
+                                        "effect": "minecraft:nausea",
+                                        "duration": 200,
+                                        "amplifier": 0,
+                                        "is_ambient": false,
+                                        "show_particles": true,
+                                        "show_icon": true
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:entity.zombie_villager.converted",
+                                      "volume": 1.0,
+                                      "pitch": 1.0,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:happy_villager"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.1,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:grant_advancement",
+                                      "advancement": "requiem:good_as_new"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:change_resource",
+                                        "resource": "requiem:soul/form",
+                                        "change": 0,
+                                        "operation": "set"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "else_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:if_else",
+                                "condition": {
+                                  "type": "apoli:target_condition",
+                                  "condition": {
+                                    "type": "apoli:health",
+                                    "comparison": "<=",
+                                    "compare_to": 0
+                                  }
+                                },
+                                "if_action": {
+                                  "type": "apoli:actor_action",
+                                  "action": {
+                                    "type": "apoli:and",
+                                    "actions": [
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:hardcore"
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:damage",
+                                          "amount": 1000000,
+                                          "damage_type": "requiem:attrition_hardcore_death"
+                                        },
+                                        "else_action": {
+                                          "type": "apoli:run_function",
+                                          "function": "requiem:attrition/add"
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:play_sound",
+                                        "sound": "minecraft:entity.vex.death",
+                                        "volume": 0.8,
+                                        "pitch": 0.6,
+                                        "category": "players"
+                                      },
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:possession_keep_inventory",
+                                          "comparison": "==",
+                                          "compare_to": 2,
+                                          "inverted": true
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "else_action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:transfer_effects",
+                                      "mode": "steal",
+                                      "copy": true
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:run_function",
+                                        "function": "requiem:attrition/apply"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:target_action",
+                                      "action": {
+                                        "type": "apoli:clear_effect",
+                                        "effect": "requiem:attrition"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:and",
+                                          "conditions": [
+                                            {
+                                              "type": "apoli:resource",
+                                              "resource": "requiem:demon/possession_leaving",
+                                              "comparison": "==",
+                                              "compare_to": 1
+                                            },
+                                            {
+                                              "type": "apoli:gamerule",
+                                              "gamerule": "requiem:possession_keep_inventory",
+                                              "comparison": "==",
+                                              "compare_to": 0
+                                            }
+                                          ]
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:if_else",
+                                      "condition": {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:reclamation"
+                                      },
+                                      "if_action": {
+                                        "type": "apoli:and",
+                                        "actions": [
+                                          {
+                                            "type": "apoli:clear_effect",
+                                            "effect": "requiem:reclamation"
+                                          },
+                                          {
+                                            "type": "apoli:play_sound",
+                                            "sound": "minecraft:block.beacon.deactivate",
+                                            "volume": 1.0,
+                                            "pitch": 0.8,
+                                            "category": "players"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:soul"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.05,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:particle.soul_escape",
+                                      "volume": 1.0,
+                                      "pitch": 1.2,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:heal",
+                                        "amount": 1000
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "apoli:actor_action",
+                          "action": {
+                            "type": "apoli:change_resource",
+                            "resource": "requiem:demon/possession_leaving",
+                            "change": 0,
+                            "operation": "set"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:trigger_cooldown",
+                          "power": "requiem:demon/possession_settle"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:block.respawn_anchor.charge",
+                          "volume": 0.7,
+                          "pitch": 1.5,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:entity.zombie_villager.converted",
+                          "volume": 0.25,
+                          "pitch": 1.8,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:root"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:first_possession"
+                        },
+                        {
+                          "type": "apoli:delay",
+                          "ticks": 2,
+                          "action": {
+                            "type": "apoli:if_else",
+                            "condition": {
+                              "type": "apoli:possessing",
+                              "bientity_condition": {
+                                "type": "apoli:target_condition",
+                                "condition": {
+                                  "type": "apoli:entity_type",
+                                  "entity_type": "minecraft:shulker"
+                                }
+                              }
+                            },
+                            "if_action": {
+                              "type": "apoli:text",
+                              "text": {
+                                "translate": "requiem.dissociation.shulker_hint",
+                                "with": [
+                                  {
+                                    "keybind": "key.sneak"
+                                  },
+                                  {
+                                    "keybind": "key.requiem.dissociation"
+                                  }
+                                ]
+                              },
+                              "bar": "actionbar",
+                              "fadein": 5,
+                              "duration": 60,
+                              "fadeout": 15
+                            },
+                            "else_action": {
+                              "type": "apoli:if_else",
+                              "condition": {
+                                "type": "apoli:and",
+                                "conditions": [
+                                  {
+                                    "type": "apoli:possessing"
+                                  },
+                                  {
+                                    "type": "apoli:or",
+                                    "conditions": [
+                                      {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:emancipation"
+                                      },
+                                      {
+                                        "type": "apoli:possessing",
+                                        "bientity_condition": {
+                                          "type": "apoli:target_condition",
+                                          "condition": {
+                                            "type": "apoli:entity_type",
+                                            "entity_type": "#requiem:possession/frictionless_hosts"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              "if_action": {
+                                "type": "apoli:text",
+                                "text": {
+                                  "translate": "requiem.dissociation.hint",
+                                  "with": [
+                                    {
+                                      "keybind": "key.requiem.dissociation"
+                                    }
+                                  ]
+                                },
+                                "bar": "actionbar",
+                                "fadein": 5,
+                                "duration": 60,
+                                "fadeout": 15
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:target_action",
+                    "action": {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "minecraft:soul"
+                      },
+                      "count": 24,
+                      "speed": 0.05,
+                      "spread": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": 0.5
+                      },
+                      "offset_y": 1.0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:entity.zombie_villager.converted",
+              "volume": 1.0,
+              "pitch": 0.6,
+              "category": "players"
+            },
+            {
+              "type": "apoli:spawn_particles",
+              "particle": {
+                "type": "minecraft:soul"
+              },
+              "count": 30,
+              "speed": 0.06,
+              "spread": {
+                "x": 0.6,
+                "y": 0.6,
+                "z": 0.6
+              },
+              "offset_y": 1.0
+            }
+          ]
+        }
+      },
+      {
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/death_grip_kind",
+          "comparison": "==",
+          "compare_to": 4
+        },
+        "action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/death_grip_kind",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:spawn_entity",
+              "entity_type": "minecraft:zombie",
+              "bientity_action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:change_resource",
+                      "resource": "requiem:demon/possession_leaving",
+                      "change": 0,
+                      "operation": "set"
+                    }
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "give",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:transfer_effects",
+                    "mode": "steal",
+                    "copy": true
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_max_health",
+                          "change": "max(target_max_health, 1)",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_speed",
+                          "change": "target_attribute[minecraft:generic.movement_speed]",
+                          "operation": "set"
+                        },
+                        {
+                          "type": "apoli:change_resource",
+                          "resource": "requiem:demon/possession_host_armor",
+                          "change": "target_attribute[minecraft:generic.armor]",
+                          "operation": "set"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:add_to_entity_set",
+                    "set": "requiem:demon/possession_vessel"
+                  },
+                  {
+                    "type": "apoli:possess",
+                    "host_attacks": true,
+                    "end_action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:remove_from_entity_set",
+                          "set": "requiem:demon/possession_vessel"
+                        },
+                        {
+                          "type": "apoli:if_else",
+                          "condition": {
+                            "type": "apoli:actor_condition",
+                            "condition": {
+                              "type": "apoli:resource",
+                              "resource": "requiem:demon/damned_curing",
+                              "comparison": "==",
+                              "compare_to": 2
+                            }
+                          },
+                          "if_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:target_action",
+                                "action": {
+                                  "type": "apoli:execute_command",
+                                  "command": "data merge entity @s {Health:0.0f,DeathTime:19s}"
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:clear_effect",
+                                      "effect": "requiem:attrition"
+                                    },
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:attrition/level",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:apply_effect",
+                                      "effect": {
+                                        "effect": "minecraft:nausea",
+                                        "duration": 200,
+                                        "amplifier": 0,
+                                        "is_ambient": false,
+                                        "show_particles": true,
+                                        "show_icon": true
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:entity.zombie_villager.converted",
+                                      "volume": 1.0,
+                                      "pitch": 1.0,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:happy_villager"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.1,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:grant_advancement",
+                                      "advancement": "requiem:good_as_new"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:change_resource",
+                                        "resource": "requiem:soul/form",
+                                        "change": 0,
+                                        "operation": "set"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "else_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                              {
+                                "type": "apoli:if_else",
+                                "condition": {
+                                  "type": "apoli:target_condition",
+                                  "condition": {
+                                    "type": "apoli:health",
+                                    "comparison": "<=",
+                                    "compare_to": 0
+                                  }
+                                },
+                                "if_action": {
+                                  "type": "apoli:actor_action",
+                                  "action": {
+                                    "type": "apoli:and",
+                                    "actions": [
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:hardcore"
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:damage",
+                                          "amount": 1000000,
+                                          "damage_type": "requiem:attrition_hardcore_death"
+                                        },
+                                        "else_action": {
+                                          "type": "apoli:run_function",
+                                          "function": "requiem:attrition/add"
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:play_sound",
+                                        "sound": "minecraft:entity.vex.death",
+                                        "volume": 0.8,
+                                        "pitch": 0.6,
+                                        "category": "players"
+                                      },
+                                      {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:gamerule",
+                                          "gamerule": "requiem:possession_keep_inventory",
+                                          "comparison": "==",
+                                          "compare_to": 2,
+                                          "inverted": true
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "else_action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:transfer_effects",
+                                      "mode": "steal",
+                                      "copy": true
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:run_function",
+                                        "function": "requiem:attrition/apply"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:target_action",
+                                      "action": {
+                                        "type": "apoli:clear_effect",
+                                        "effect": "requiem:attrition"
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:actor_action",
+                                      "action": {
+                                        "type": "apoli:if_else",
+                                        "condition": {
+                                          "type": "apoli:and",
+                                          "conditions": [
+                                            {
+                                              "type": "apoli:resource",
+                                              "resource": "requiem:demon/possession_leaving",
+                                              "comparison": "==",
+                                              "compare_to": 1
+                                            },
+                                            {
+                                              "type": "apoli:gamerule",
+                                              "gamerule": "requiem:possession_keep_inventory",
+                                              "comparison": "==",
+                                              "compare_to": 0
+                                            }
+                                          ]
+                                        },
+                                        "if_action": {
+                                          "type": "apoli:drop_inventory",
+                                          "throw_randomly": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                  "type": "apoli:and",
+                                  "actions": [
+                                    {
+                                      "type": "apoli:change_resource",
+                                      "resource": "requiem:demon/damned_curing",
+                                      "change": 0,
+                                      "operation": "set"
+                                    },
+                                    {
+                                      "type": "apoli:if_else",
+                                      "condition": {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:reclamation"
+                                      },
+                                      "if_action": {
+                                        "type": "apoli:and",
+                                        "actions": [
+                                          {
+                                            "type": "apoli:clear_effect",
+                                            "effect": "requiem:reclamation"
+                                          },
+                                          {
+                                            "type": "apoli:play_sound",
+                                            "sound": "minecraft:block.beacon.deactivate",
+                                            "volume": 1.0,
+                                            "pitch": 0.8,
+                                            "category": "players"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "apoli:spawn_particles",
+                                      "particle": {
+                                        "type": "minecraft:soul"
+                                      },
+                                      "count": 20,
+                                      "speed": 0.05,
+                                      "spread": {
+                                        "x": 0.5,
+                                        "y": 0.5,
+                                        "z": 0.5
+                                      },
+                                      "offset_y": 1.0
+                                    },
+                                    {
+                                      "type": "apoli:play_sound",
+                                      "sound": "minecraft:particle.soul_escape",
+                                      "volume": 1.0,
+                                      "pitch": 1.2,
+                                      "category": "players"
+                                    },
+                                    {
+                                      "type": "apoli:delay",
+                                      "ticks": 1,
+                                      "action": {
+                                        "type": "apoli:heal",
+                                        "amount": 1000
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "apoli:actor_action",
+                          "action": {
+                            "type": "apoli:change_resource",
+                            "resource": "requiem:demon/possession_leaving",
+                            "change": 0,
+                            "operation": "set"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:actor_action",
+                    "action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:trigger_cooldown",
+                          "power": "requiem:demon/possession_settle"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:block.respawn_anchor.charge",
+                          "volume": 0.7,
+                          "pitch": 1.5,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:play_sound",
+                          "sound": "minecraft:entity.zombie_villager.converted",
+                          "volume": 0.25,
+                          "pitch": 1.8,
+                          "category": "players"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:root"
+                        },
+                        {
+                          "type": "apoli:grant_advancement",
+                          "advancement": "requiem:first_possession"
+                        },
+                        {
+                          "type": "apoli:delay",
+                          "ticks": 2,
+                          "action": {
+                            "type": "apoli:if_else",
+                            "condition": {
+                              "type": "apoli:possessing",
+                              "bientity_condition": {
+                                "type": "apoli:target_condition",
+                                "condition": {
+                                  "type": "apoli:entity_type",
+                                  "entity_type": "minecraft:shulker"
+                                }
+                              }
+                            },
+                            "if_action": {
+                              "type": "apoli:text",
+                              "text": {
+                                "translate": "requiem.dissociation.shulker_hint",
+                                "with": [
+                                  {
+                                    "keybind": "key.sneak"
+                                  },
+                                  {
+                                    "keybind": "key.requiem.dissociation"
+                                  }
+                                ]
+                              },
+                              "bar": "actionbar",
+                              "fadein": 5,
+                              "duration": 60,
+                              "fadeout": 15
+                            },
+                            "else_action": {
+                              "type": "apoli:if_else",
+                              "condition": {
+                                "type": "apoli:and",
+                                "conditions": [
+                                  {
+                                    "type": "apoli:possessing"
+                                  },
+                                  {
+                                    "type": "apoli:or",
+                                    "conditions": [
+                                      {
+                                        "type": "apoli:status_effect",
+                                        "effect": "requiem:emancipation"
+                                      },
+                                      {
+                                        "type": "apoli:possessing",
+                                        "bientity_condition": {
+                                          "type": "apoli:target_condition",
+                                          "condition": {
+                                            "type": "apoli:entity_type",
+                                            "entity_type": "#requiem:possession/frictionless_hosts"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              "if_action": {
+                                "type": "apoli:text",
+                                "text": {
+                                  "translate": "requiem.dissociation.hint",
+                                  "with": [
+                                    {
+                                      "keybind": "key.requiem.dissociation"
+                                    }
+                                  ]
+                                },
+                                "bar": "actionbar",
+                                "fadein": 5,
+                                "duration": 60,
+                                "fadeout": 15
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "apoli:target_action",
+                    "action": {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "minecraft:soul"
+                      },
+                      "count": 24,
+                      "speed": 0.05,
+                      "spread": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": 0.5
+                      },
+                      "offset_y": 1.0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:entity.zombie_villager.converted",
+              "volume": 1.0,
+              "pitch": 0.6,
+              "category": "players"
+            },
+            {
+              "type": "apoli:spawn_particles",
+              "particle": {
+                "type": "minecraft:soul"
+              },
+              "count": 30,
+              "speed": 0.06,
+              "spread": {
+                "x": 0.6,
+                "y": 0.6,
+                "z": 0.6
+              },
+              "offset_y": 1.0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "hidden": true
+}

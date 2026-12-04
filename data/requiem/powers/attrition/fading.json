@@ -1,0 +1,63 @@
+{
+  "type": "apoli:action_over_time",
+  "interval": 20,
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:resource",
+        "resource": "requiem:soul/form",
+        "comparison": "==",
+        "compare_to": 0
+      },
+      {
+        "type": "apoli:resource",
+        "resource": "requiem:attrition/level",
+        "comparison": ">",
+        "compare_to": 0
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:change_resource",
+        "resource": "requiem:attrition/fade",
+        "change": 1,
+        "operation": "add"
+      },
+      {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:attrition/fade",
+          "comparison": ">=",
+          "compare_to": 15
+        },
+        "if_action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:attrition/fade",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:attrition/level",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:run_function",
+              "function": "requiem:attrition/apply"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "hidden": true
+}

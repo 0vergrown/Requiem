@@ -1,0 +1,104 @@
+{
+  "type": "apoli:resource",
+  "min": 0,
+  "max": 1,
+  "start_value": 0,
+  "on_change": [
+    {
+      "value": 1,
+      "entity_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:grant_power",
+            "power": "requiem:demon/vagrant",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:grant_power",
+            "power": "requiem:demon/freeform",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:grant_power",
+            "power": "requiem:demon/possession",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:grant_power",
+            "power": "requiem:demon/possession/host_traits",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:grant_power",
+            "power": "requiem:demon/possession/host_abilities",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:grant_power",
+            "power": "requiem:demon/damned",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:grant_power",
+            "power": "requiem:demon/soul_mending",
+            "source": "requiem:vagrant"
+          }
+        ]
+      }
+    },
+    {
+      "value": 0,
+      "entity_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:if_else",
+            "condition": {
+              "type": "apoli:possessing"
+            },
+            "if_action": {
+              "type": "apoli:end_possession"
+            }
+          },
+          {
+            "type": "apoli:revoke_power",
+            "power": "requiem:demon/vagrant",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:revoke_power",
+            "power": "requiem:demon/freeform",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:revoke_power",
+            "power": "requiem:demon/possession",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:revoke_power",
+            "power": "requiem:demon/possession/host_traits",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:revoke_power",
+            "power": "requiem:demon/possession/host_abilities",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:revoke_power",
+            "power": "requiem:demon/damned",
+            "source": "requiem:vagrant"
+          },
+          {
+            "type": "apoli:revoke_power",
+            "power": "requiem:demon/soul_mending",
+            "source": "requiem:vagrant"
+          }
+        ]
+      }
+    }
+  ],
+  "hidden": true
+}

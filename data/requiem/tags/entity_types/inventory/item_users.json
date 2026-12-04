@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:allay",
+    "minecraft:dolphin",
+    "minecraft:enderman",
+    "minecraft:fox",
+    "minecraft:panda",
+    "minecraft:vex",
+    "minecraft:drowned",
+    "minecraft:giant",
+    "minecraft:husk",
+    "minecraft:zombie",
+    "minecraft:zombified_piglin",
+    "minecraft:zombie_villager",
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:wither_skeleton",
+    {
+      "id": "minecraft:bogged",
+      "required": false
+    },
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:evoker",
+    "minecraft:illusioner",
+    "minecraft:witch",
+    "minecraft:piglin",
+    "minecraft:piglin_brute"
+  ]
+}

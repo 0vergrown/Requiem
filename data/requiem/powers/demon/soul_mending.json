@@ -1,0 +1,69 @@
+{
+  "type": "apoli:action_over_time",
+  "interval": 20,
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:possessing"
+      },
+      {
+        "type": "apoli:resource",
+        "resource": "requiem:attrition/level",
+        "comparison": ">",
+        "compare_to": 0
+      },
+      {
+        "type": "apoli:gamerule",
+        "gamerule": "requiem:hardcore",
+        "inverted": true
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "apoli:chance",
+    "chance": 0.005,
+    "action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:change_resource",
+          "resource": "requiem:attrition/level",
+          "change": -1,
+          "operation": "add"
+        },
+        {
+          "type": "apoli:run_function",
+          "function": "requiem:attrition/apply"
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "count": 16,
+          "speed": 0.04,
+          "spread": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          },
+          "offset_y": 1.0
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.amethyst_block.chime",
+          "volume": 1.0,
+          "pitch": 0.8,
+          "category": "players"
+        }
+      ]
+    }
+  },
+  "name": {
+    "translate": "power.requiem.demon/soul_mending.name"
+  },
+  "description": {
+    "translate": "power.requiem.demon/soul_mending.description"
+  }
+}

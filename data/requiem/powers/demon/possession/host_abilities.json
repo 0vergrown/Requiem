@@ -1,0 +1,530 @@
+{
+  "type": "apoli:multiple",
+  "blaze": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 20,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:blaze"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:fire_projectile",
+      "entity_type": "minecraft:small_fireball",
+      "speed": 1.4,
+      "count": 3,
+      "interval": 6,
+      "divergence": 4.0,
+      "space": "local",
+      "offset_z": 1.0,
+      "sound": "minecraft:entity.blaze.shoot"
+    }
+  },
+  "ghast": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 60,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:ghast"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:fire_projectile",
+      "entity_type": "minecraft:fireball",
+      "speed": 1.6,
+      "count": 1,
+      "interval": 0,
+      "divergence": 1.0,
+      "space": "local",
+      "offset_z": 3.0,
+      "sound": "minecraft:entity.ghast.shoot",
+      "tag": {
+        "ExplosionPower": 1
+      }
+    }
+  },
+  "llama": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 40,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:possession/spitters"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:fire_projectile",
+      "entity_type": "minecraft:llama_spit",
+      "speed": 1.5,
+      "count": 1,
+      "interval": 0,
+      "divergence": 1.0,
+      "space": "local",
+      "offset_z": 1.2,
+      "sound": "minecraft:entity.llama.spit"
+    }
+  },
+  "snow_golem": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 10,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:snow_golem"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:fire_projectile",
+      "entity_type": "minecraft:snowball",
+      "speed": 1.6,
+      "count": 1,
+      "interval": 0,
+      "divergence": 1.0,
+      "space": "local",
+      "offset_z": 0.9,
+      "sound": "minecraft:entity.snow_golem.shoot"
+    }
+  },
+  "creeper": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 60,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:creeper"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.creeper.primed",
+          "volume": 1.0,
+          "pitch": 0.5,
+          "category": "hostile"
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 30,
+          "action": {
+            "type": "apoli:if_else",
+            "condition": {
+              "type": "apoli:possessing",
+              "bientity_condition": {
+                "type": "apoli:target_condition",
+                "condition": {
+                  "type": "apoli:entity_type",
+                  "entity_type": "minecraft:creeper"
+                }
+              }
+            },
+            "if_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:explode",
+                  "power": 3.0,
+                  "destruction_type": "break",
+                  "damage_self": false,
+                  "bientity_condition": {
+                    "type": "apoli:possessing",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:action_on_entity_set",
+                  "set": "requiem:demon/possession_vessel",
+                  "bientity_action": {
+                    "type": "apoli:target_action",
+                    "action": {
+                      "type": "apoli:execute_command",
+                      "command": "data merge entity @s {Health:0.0f,DeathTime:19s}"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "enderman": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 40,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:enderman"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.enderman.teleport",
+          "volume": 1.0,
+          "pitch": 1.0,
+          "category": "hostile"
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:portal"
+          },
+          "count": 30,
+          "speed": 0.4,
+          "spread": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.5
+          },
+          "offset_y": 1.0
+        },
+        {
+          "type": "apoli:raycast",
+          "distance": 24,
+          "entity": false,
+          "block": true,
+          "command_at_hit": "tp @s ~ ~ ~",
+          "command_hit_offset": 0.8
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 1,
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:play_sound",
+                "sound": "minecraft:entity.enderman.teleport",
+                "volume": 1.0,
+                "pitch": 1.2,
+                "category": "hostile"
+              },
+              {
+                "type": "apoli:spawn_particles",
+                "particle": {
+                  "type": "minecraft:portal"
+                },
+                "count": 30,
+                "speed": 0.4,
+                "spread": {
+                  "x": 0.5,
+                  "y": 0.5,
+                  "z": 0.5
+                },
+                "offset_y": 1.0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "evoker": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 40,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:evoker"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.evoker.cast_spell",
+          "volume": 1.0,
+          "pitch": 1.0,
+          "category": "hostile"
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 2,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 2.15
+            },
+            "space": "local"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 4,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 3.3
+            },
+            "space": "local"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 6,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 4.449999999999999
+            },
+            "space": "local"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 8,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 5.6
+            },
+            "space": "local"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 10,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 6.75
+            },
+            "space": "local"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 12,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 7.8999999999999995
+            },
+            "space": "local"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 14,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 9.049999999999999
+            },
+            "space": "local"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 16,
+          "action": {
+            "type": "apoli:spawn_entity",
+            "entity_type": "minecraft:evoker_fangs",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 10.2
+            },
+            "space": "local"
+          }
+        }
+      ]
+    }
+  },
+  "warden": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.use"
+    },
+    "cooldown": 80,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "bar_index": 6
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:warden"
+        }
+      }
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.warden.sonic_charge",
+          "volume": 3.0,
+          "pitch": 1.0,
+          "category": "hostile"
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 34,
+          "action": {
+            "type": "apoli:if_else",
+            "condition": {
+              "type": "apoli:possessing",
+              "bientity_condition": {
+                "type": "apoli:target_condition",
+                "condition": {
+                  "type": "apoli:entity_type",
+                  "entity_type": "minecraft:warden"
+                }
+              }
+            },
+            "if_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:play_sound",
+                  "sound": "minecraft:entity.warden.sonic_boom",
+                  "volume": 3.0,
+                  "pitch": 1.0,
+                  "category": "hostile"
+                },
+                {
+                  "type": "apoli:raycast",
+                  "distance": 15,
+                  "block": false,
+                  "pierce_entities": true,
+                  "particle": {
+                    "type": "minecraft:sonic_boom"
+                  },
+                  "spacing": 1.0,
+                  "bientity_condition": {
+                    "type": "apoli:possessing",
+                    "inverted": true
+                  },
+                  "bientity_action": {
+                    "type": "apoli:damage",
+                    "amount": 10,
+                    "damage_type": "minecraft:sonic_boom"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "hidden": true
+}

@@ -1,0 +1,204 @@
+{
+  "type": "apoli:multiple",
+  "curing": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 2,
+    "start_value": 0
+  },
+  "cure": {
+    "type": "apoli:cooldown",
+    "cooldown": "rUnid(2400, 3600)",
+    "min_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "requiem:demon/damned_curing",
+        "comparison": "==",
+        "compare_to": 1
+      },
+      "if_action": {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:possessing"
+        },
+        "if_action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:demon/damned_curing",
+              "change": 2,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:end_possession"
+            }
+          ]
+        },
+        "else_action": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:demon/damned_curing",
+          "change": 0,
+          "operation": "set"
+        }
+      }
+    }
+  },
+  "begin": {
+    "type": "apoli:action_on_item_use",
+    "trigger": "finish",
+    "item_condition": {
+      "type": "apoli:ingredient",
+      "ingredient": {
+        "tag": "requiem:undead_cures"
+      }
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:possessing"
+        },
+        {
+          "type": "apoli:possessing",
+          "bientity_condition": {
+            "type": "apoli:target_condition",
+            "condition": {
+              "type": "apoli:entity_type",
+              "entity_type": "#requiem:possession/curable"
+            }
+          }
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:demon/damned_curing",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:or",
+          "conditions": [
+            {
+              "type": "apoli:status_effect",
+              "effect": "minecraft:weakness"
+            },
+            {
+              "type": "apoli:possessing",
+              "bientity_condition": {
+                "type": "apoli:target_condition",
+                "condition": {
+                  "type": "apoli:status_effect",
+                  "effect": "minecraft:weakness"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "apoli:status_effect",
+          "effect": "requiem:penance",
+          "inverted": true
+        },
+        {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:disable_cure",
+          "inverted": true
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:change_resource",
+          "resource": "requiem:demon/damned_curing",
+          "change": 1,
+          "operation": "set"
+        },
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "requiem:demon/damned_cure"
+        },
+        {
+          "type": "apoli:clear_effect",
+          "effect": "minecraft:weakness"
+        },
+        {
+          "type": "apoli:action_on_entity_set",
+          "set": "requiem:demon/possession_vessel",
+          "bientity_action": {
+            "type": "apoli:target_action",
+            "action": {
+              "type": "apoli:clear_effect",
+              "effect": "minecraft:weakness"
+            }
+          }
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:strength",
+            "duration": "resource(requiem:demon/damned_cure)",
+            "amplifier": 0,
+            "is_ambient": false,
+            "show_particles": true,
+            "show_icon": true
+          }
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.zombie_villager.cure",
+          "volume": 1.2,
+          "pitch": 0.7,
+          "category": "players"
+        }
+      ]
+    }
+  },
+  "shiver": {
+    "type": "apoli:action_over_time",
+    "interval": 40,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:possessing"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:demon/damned_curing",
+          "comparison": "==",
+          "compare_to": 1
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:action_on_entity_set",
+      "set": "requiem:demon/possession_vessel",
+      "bientity_action": {
+        "type": "apoli:target_action",
+        "action": {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:enchant"
+          },
+          "count": 8,
+          "speed": 0.5,
+          "spread": {
+            "x": 0.4,
+            "y": 0.4,
+            "z": 0.4
+          },
+          "offset_y": 1.0
+        }
+      }
+    }
+  },
+  "name": {
+    "translate": "power.requiem.demon/damned.name"
+  },
+  "description": {
+    "translate": "power.requiem.demon/damned.description"
+  }
+}

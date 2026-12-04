@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:wither_skeleton",
+    {
+      "id": "minecraft:bogged",
+      "required": false
+    },
+    "minecraft:skeleton_horse"
+  ]
+}

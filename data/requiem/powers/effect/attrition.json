@@ -1,0 +1,96 @@
+{
+  "type": "apoli:multiple",
+  "level_1": {
+    "type": "apoli:attribute",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:status_effect",
+          "effect": "requiem:attrition",
+          "min_amplifier": 0,
+          "max_amplifier": 0
+        },
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        }
+      ]
+    },
+    "modifier": {
+      "attribute": "minecraft:generic.max_health",
+      "operation": "multiply_total",
+      "value": -0.2
+    }
+  },
+  "level_2": {
+    "type": "apoli:attribute",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:status_effect",
+          "effect": "requiem:attrition",
+          "min_amplifier": 1,
+          "max_amplifier": 1
+        },
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        }
+      ]
+    },
+    "modifier": {
+      "attribute": "minecraft:generic.max_health",
+      "operation": "multiply_total",
+      "value": -0.4
+    }
+  },
+  "level_3": {
+    "type": "apoli:attribute",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:status_effect",
+          "effect": "requiem:attrition",
+          "min_amplifier": 2,
+          "max_amplifier": 2
+        },
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        }
+      ]
+    },
+    "modifier": {
+      "attribute": "minecraft:generic.max_health",
+      "operation": "multiply_total",
+      "value": -0.6
+    }
+  },
+  "level_4": {
+    "type": "apoli:attribute",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:status_effect",
+          "effect": "requiem:attrition",
+          "min_amplifier": 3,
+          "max_amplifier": 3
+        },
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        }
+      ]
+    },
+    "modifier": {
+      "attribute": "minecraft:generic.max_health",
+      "operation": "multiply_total",
+      "value": -0.8
+    }
+  },
+  "hidden": true
+}

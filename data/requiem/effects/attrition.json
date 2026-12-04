@@ -1,0 +1,9 @@
+{
+  "type": "harmful",
+  "powers": [
+    "requiem:effect/attrition"
+  ],
+  "r": 0.6667,
+  "g": 0.2,
+  "b": 0.1333
+}

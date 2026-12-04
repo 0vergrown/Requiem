@@ -1,0 +1,278 @@
+{
+  "type": "apoli:multiple",
+  "pending": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0
+  },
+  "time_stop": {
+    "type": "apoli:cooldown",
+    "cooldown": 60,
+    "on_change": [
+      {
+        "value": 40,
+        "entity_action": {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "requiem:soul/suspended_death_pending",
+            "comparison": "==",
+            "compare_to": 1
+          },
+          "if_action": {
+            "type": "apoli:open_gui",
+            "power": "requiem:soul/remnant_choice_menu"
+          }
+        }
+      }
+    ]
+  },
+  "prevent": {
+    "type": "apoli:prevent_death",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/soul_type",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:starting_remnant_type",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:hardcore",
+          "inverted": true
+        }
+      ]
+    },
+    "damage_condition": {
+      "type": "apoli:out_of_world",
+      "inverted": true
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/suspended_death_pending",
+          "change": 1,
+          "operation": "set"
+        },
+        {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 0,
+          "operation": "set"
+        },
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "requiem:soul/suspended_death_time_stop"
+        },
+        {
+          "type": "apoli:extinguish"
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.beacon.deactivate",
+          "volume": 1.0,
+          "pitch": 0.5,
+          "category": "players"
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:ambient.soul_sand_valley.mood",
+          "volume": 1.0,
+          "pitch": 0.7,
+          "category": "players"
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "count": 30,
+          "speed": 0.05,
+          "spread": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          },
+          "offset_y": 1.0
+        }
+      ]
+    }
+  },
+  "invulnerable": {
+    "type": "apoli:invulnerability",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "requiem:soul/suspended_death_pending",
+      "comparison": "==",
+      "compare_to": 1
+    },
+    "damage_condition": {
+      "type": "apoli:out_of_world",
+      "inverted": true
+    }
+  },
+  "unnoticed": {
+    "type": "apoli:mobs_ignore",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "requiem:soul/suspended_death_pending",
+      "comparison": "==",
+      "compare_to": 1
+    },
+    "provokable": false
+  },
+  "still": {
+    "type": "apoli:attribute",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "requiem:soul/suspended_death_pending",
+      "comparison": "==",
+      "compare_to": 1
+    },
+    "modifier": {
+      "attribute": "minecraft:generic.movement_speed",
+      "operation": "multiply_total",
+      "value": -1
+    }
+  },
+  "keeper": {
+    "type": "apoli:action_over_time",
+    "interval": 10,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_pending",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_time_stop",
+          "comparison": "<=",
+          "compare_to": 40
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:gui_open",
+        "gui": "requiem:soul/remnant_choice_menu",
+        "inverted": true
+      },
+      "if_action": {
+        "type": "apoli:open_gui",
+        "power": "requiem:soul/remnant_choice_menu"
+      }
+    }
+  },
+  "expand": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/za_warudo_expand.json",
+    "toggleable": false,
+    "priority": 40,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_pending",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_time_stop",
+          "comparison": ">",
+          "compare_to": 42
+        }
+      ]
+    }
+  },
+  "contract": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/za_warudo_contract.json",
+    "toggleable": false,
+    "priority": 40,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_pending",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_time_stop",
+          "comparison": ">",
+          "compare_to": 24
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_time_stop",
+          "comparison": "<=",
+          "compare_to": 42
+        }
+      ]
+    }
+  },
+  "hold": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/za_warudo_hold.json",
+    "toggleable": false,
+    "priority": 40,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_pending",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_time_stop",
+          "comparison": "<=",
+          "compare_to": 24
+        }
+      ]
+    }
+  },
+  "rejoin": {
+    "type": "apoli:action_on_callback",
+    "entity_action_added": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "requiem:soul/suspended_death_pending",
+        "comparison": "==",
+        "compare_to": 1
+      },
+      "if_action": {
+        "type": "apoli:delay",
+        "ticks": 20,
+        "action": {
+          "type": "apoli:trigger_cooldown",
+          "power": "requiem:soul/suspended_death_time_stop"
+        }
+      }
+    }
+  },
+  "hidden": true
+}

@@ -1,0 +1,9 @@
+{
+  "type": "beneficial",
+  "powers": [
+    "requiem:effect/reclamation"
+  ],
+  "r": 1.0,
+  "g": 0.8745,
+  "b": 0.0
+}

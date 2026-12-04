@@ -1,0 +1,13 @@
+{
+  "type": "apoli:simple",
+  "load_condition": {
+    "type": "apoli:mod_loaded",
+    "mod": "origins"
+  },
+  "name": {
+    "translate": "power.requiem.resurrection.name"
+  },
+  "description": {
+    "translate": "power.requiem.resurrection.description"
+  }
+}

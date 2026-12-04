@@ -1,0 +1,15 @@
+{
+  "icon": "minecraft:red_bed",
+  "impact": 0,
+  "order": 0,
+  "name": {
+    "translate": "origin.requiem.mortal.name"
+  },
+  "description": {
+    "translate": "origin.requiem.mortal.description"
+  },
+  "powers": [
+    "requiem:origin/mortal_soul",
+    "requiem:mortal"
+  ]
+}

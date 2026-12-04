@@ -1,0 +1,72 @@
+{
+  "type": "apoli:function",
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:change_resource",
+        "resource": "requiem:attrition/fade",
+        "change": 0,
+        "operation": "set"
+      },
+      {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:hardcore"
+        },
+        "if_action": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:attrition/level",
+          "change": 2,
+          "operation": "add"
+        },
+        "else_action": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:attrition/level",
+          "change": 1,
+          "operation": "add"
+        }
+      },
+      {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:attrition/level",
+          "comparison": ">=",
+          "compare_to": 5
+        },
+        "if_action": {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:gamerule",
+            "gamerule": "requiem:hardcore"
+          },
+          "if_action": {
+            "type": "apoli:damage",
+            "amount": 1000000,
+            "damage_type": "requiem:attrition_hardcore_death"
+          },
+          "else_action": {
+            "type": "apoli:change_resource",
+            "resource": "requiem:attrition/level",
+            "change": 4,
+            "operation": "set"
+          }
+        }
+      },
+      {
+        "type": "apoli:run_function",
+        "function": "requiem:attrition/apply"
+      },
+      {
+        "type": "apoli:play_sound",
+        "sound": "minecraft:entity.wither.ambient",
+        "volume": 0.4,
+        "pitch": 1.6,
+        "category": "players"
+      }
+    ]
+  },
+  "hidden": true
+}

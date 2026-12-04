@@ -1,0 +1,287 @@
+{
+  "type": "apoli:multiple",
+  "kind": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 4,
+    "start_value": 0
+  },
+  "drowned": {
+    "type": "apoli:action_on_death",
+    "bientity_action": {
+      "type": "apoli:target_action",
+      "action": {
+        "type": "apoli:change_resource",
+        "resource": "requiem:soul/death_grip_kind",
+        "change": 1,
+        "operation": "set"
+      }
+    },
+    "damage_condition": {
+      "type": "apoli:in_tag",
+      "tag": "minecraft:is_drowning"
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/form",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:hardcore",
+          "inverted": true
+        },
+        {
+          "type": "apoli:or",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "requiem:soul/soul_type",
+              "comparison": "==",
+              "compare_to": 2
+            },
+            {
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:resource",
+                  "resource": "requiem:soul/soul_type",
+                  "comparison": "==",
+                  "compare_to": 0
+                },
+                {
+                  "type": "apoli:gamerule",
+                  "gamerule": "requiem:starting_remnant_type",
+                  "comparison": "==",
+                  "compare_to": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "apoli:biome",
+          "condition": {
+            "type": "apoli:in_tag",
+            "tag": "minecraft:is_ocean"
+          }
+        },
+        {
+          "type": "apoli:in_block",
+          "block_condition": {
+            "type": "apoli:light_level",
+            "comparison": "<=",
+            "compare_to": 10
+          }
+        }
+      ]
+    }
+  },
+  "husk": {
+    "type": "apoli:action_on_death",
+    "bientity_action": {
+      "type": "apoli:target_action",
+      "action": {
+        "type": "apoli:change_resource",
+        "resource": "requiem:soul/death_grip_kind",
+        "change": 2,
+        "operation": "set"
+      }
+    },
+    "damage_condition": {
+      "type": "apoli:type",
+      "damage_type": "minecraft:in_wall"
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/form",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:hardcore",
+          "inverted": true
+        },
+        {
+          "type": "apoli:or",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "requiem:soul/soul_type",
+              "comparison": "==",
+              "compare_to": 2
+            },
+            {
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:resource",
+                  "resource": "requiem:soul/soul_type",
+                  "comparison": "==",
+                  "compare_to": 0
+                },
+                {
+                  "type": "apoli:gamerule",
+                  "gamerule": "requiem:starting_remnant_type",
+                  "comparison": "==",
+                  "compare_to": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "apoli:in_block_anywhere",
+          "block_condition": {
+            "type": "apoli:in_tag",
+            "tag": "minecraft:sand"
+          }
+        }
+      ]
+    }
+  },
+  "wither_skeleton": {
+    "type": "apoli:action_on_death",
+    "bientity_action": {
+      "type": "apoli:target_action",
+      "action": {
+        "type": "apoli:change_resource",
+        "resource": "requiem:soul/death_grip_kind",
+        "change": 3,
+        "operation": "set"
+      }
+    },
+    "damage_condition": {
+      "type": "apoli:type",
+      "damage_type": "minecraft:lava"
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/form",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:hardcore",
+          "inverted": true
+        },
+        {
+          "type": "apoli:or",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "requiem:soul/soul_type",
+              "comparison": "==",
+              "compare_to": 2
+            },
+            {
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:resource",
+                  "resource": "requiem:soul/soul_type",
+                  "comparison": "==",
+                  "compare_to": 0
+                },
+                {
+                  "type": "apoli:gamerule",
+                  "gamerule": "requiem:starting_remnant_type",
+                  "comparison": "==",
+                  "compare_to": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "apoli:dimension",
+          "dimension": "minecraft:the_nether"
+        }
+      ]
+    }
+  },
+  "zombie": {
+    "type": "apoli:action_on_death",
+    "bientity_action": {
+      "type": "apoli:target_action",
+      "action": {
+        "type": "apoli:change_resource",
+        "resource": "requiem:soul/death_grip_kind",
+        "change": 4,
+        "operation": "set"
+      }
+    },
+    "bientity_condition": {
+      "type": "apoli:actor_condition",
+      "condition": {
+        "type": "apoli:entity_type",
+        "entity_type": "#requiem:zombies"
+      }
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/form",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:gamerule",
+          "gamerule": "requiem:hardcore",
+          "inverted": true
+        },
+        {
+          "type": "apoli:or",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "requiem:soul/soul_type",
+              "comparison": "==",
+              "compare_to": 2
+            },
+            {
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:resource",
+                  "resource": "requiem:soul/soul_type",
+                  "comparison": "==",
+                  "compare_to": 0
+                },
+                {
+                  "type": "apoli:gamerule",
+                  "gamerule": "requiem:starting_remnant_type",
+                  "comparison": "==",
+                  "compare_to": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "apoli:in_block",
+          "block_condition": {
+            "type": "apoli:light_level",
+            "comparison": "<=",
+            "compare_to": 8
+          }
+        }
+      ]
+    }
+  },
+  "hidden": true
+}

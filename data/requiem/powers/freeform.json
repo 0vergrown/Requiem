@@ -1,0 +1,27 @@
+{
+  "type": "apoli:simple",
+  "load_condition": {
+    "type": "apoli:mod_loaded",
+    "mod": "origins"
+  },
+  "name": {
+    "translate": "power.requiem.freeform.name"
+  },
+  "description": {
+    "translate": "power.requiem.freeform.description"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/holdable.png",
+      "text": {
+        "translate": "requiem.badge.freeform",
+        "with": [
+          {
+            "keybind": "key.forward"
+          }
+        ]
+      }
+    }
+  ]
+}

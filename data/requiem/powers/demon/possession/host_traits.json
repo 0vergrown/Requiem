@@ -1,0 +1,311 @@
+{
+  "type": "apoli:multiple",
+  "wings": {
+    "type": "apoli:creative_flight",
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:possession/flyers"
+        }
+      }
+    }
+  },
+  "clinging": {
+    "type": "apoli:climbing",
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:possession/climbers"
+        }
+      }
+    }
+  },
+  "fins": {
+    "type": "apoli:modify_swim_speed",
+    "modifier": {
+      "operation": "multiply_total",
+      "value": 1.5
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:possession/swimmers"
+        }
+      }
+    }
+  },
+  "flutter": {
+    "type": "apoli:modify_falling",
+    "velocity": 0.012,
+    "take_fall_damage": false,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:possession/flutterers"
+        }
+      }
+    }
+  },
+  "spectral_body": {
+    "type": "apoli:phasing",
+    "blacklist": true,
+    "block_condition": {
+      "type": "apoli:in_tag",
+      "tag": "requiem:soul_impermeable"
+    },
+    "render_type": "none",
+    "phase_down_condition": {
+      "type": "apoli:sneaking"
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:possession/phasers"
+        }
+      }
+    }
+  },
+  "ember_eyes": {
+    "type": "apoli:lava_vision",
+    "s": 0.0,
+    "v": 12.0,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:possession/fire_immune"
+        }
+      }
+    }
+  },
+  "night_eyes": {
+    "type": "apoli:night_vision",
+    "strength": 0.2,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:vision/night_eyed"
+        }
+      }
+    }
+  },
+  "blindness": {
+    "type": "apoli:modify_fog",
+    "s": 0.0,
+    "v": 5.0,
+    "r": 0.0,
+    "g": 0.02,
+    "b": 0.03,
+    "fade_in": 0.5,
+    "fade_out": 0.5,
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:vision/blind"
+        }
+      }
+    }
+  },
+  "vibrations": {
+    "type": "apoli:entity_glow",
+    "use_teams": false,
+    "red": 0.1,
+    "green": 0.75,
+    "blue": 0.8,
+    "entity_condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:living"
+        },
+        {
+          "type": "apoli:moving"
+        }
+      ]
+    },
+    "bientity_condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:distance",
+          "comparison": "<=",
+          "compare_to": 20
+        },
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:vision/blind"
+        }
+      }
+    }
+  },
+  "creeper_eyes": {
+    "type": "apoli:shader",
+    "shader": "minecraft:shaders/post/creeper.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:creeper"
+        }
+      }
+    }
+  },
+  "spider_eyes": {
+    "type": "apoli:shader",
+    "shader": "minecraft:shaders/post/spider.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:vision/arachnids"
+        }
+      }
+    }
+  },
+  "ender_eyes": {
+    "type": "apoli:shader",
+    "shader": "minecraft:shaders/post/invert.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:enderman"
+        }
+      }
+    }
+  },
+  "dichromat_eyes": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/dichromatic.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:vision/dichromats"
+        }
+      }
+    }
+  },
+  "tetrachromat_eyes": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/tetrachromatic.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:vision/tetrachromats"
+        }
+      }
+    }
+  },
+  "compound_eyes": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/bee.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:bee"
+        }
+      }
+    }
+  },
+  "fungal_eyes": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/mooshroom.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:mooshroom"
+        }
+      }
+    }
+  },
+  "echo_eyes": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/dolphin.json",
+    "priority": 21,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:dolphin"
+        }
+      }
+    }
+  },
+  "fish_eyes": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/fish_eye.json",
+    "priority": 20,
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:vision/fish_eyed"
+        }
+      }
+    }
+  },
+  "hidden": true
+}

@@ -1,0 +1,42 @@
+{
+  "type": "apoli:simple",
+  "load_condition": {
+    "type": "apoli:mod_loaded",
+    "mod": "origins"
+  },
+  "name": {
+    "translate": "power.requiem.possession.name"
+  },
+  "description": {
+    "translate": "power.requiem.possession.description"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/m1.png",
+      "text": {
+        "translate": "requiem.badge.possession",
+        "with": [
+          {
+            "keybind": "key.attack"
+          },
+          {
+            "keybind": "key.use"
+          }
+        ]
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+      "text": {
+        "translate": "requiem.badge.dissociation",
+        "with": [
+          {
+            "keybind": "key.requiem.dissociation"
+          }
+        ]
+      }
+    }
+  ]
+}

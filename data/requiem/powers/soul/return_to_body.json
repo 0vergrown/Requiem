@@ -1,0 +1,45 @@
+{
+  "type": "apoli:function",
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:possessing"
+        },
+        "if_action": {
+          "type": "apoli:end_possession"
+        }
+      },
+      {
+        "type": "apoli:change_resource",
+        "resource": "requiem:soul/form",
+        "change": 0,
+        "operation": "set"
+      },
+      {
+        "type": "apoli:spawn_particles",
+        "particle": {
+          "type": "minecraft:soul"
+        },
+        "count": 24,
+        "speed": 0.04,
+        "spread": {
+          "x": 0.4,
+          "y": 0.4,
+          "z": 0.4
+        },
+        "offset_y": 1.0
+      },
+      {
+        "type": "apoli:play_sound",
+        "sound": "minecraft:block.respawn_anchor.set_spawn",
+        "volume": 0.8,
+        "pitch": 1.2,
+        "category": "players"
+      }
+    ]
+  },
+  "hidden": true
+}

@@ -1,0 +1,14 @@
+{
+  "order": 10,
+  "origins": [
+    "requiem:mortal",
+    "requiem:remnant"
+  ],
+  "name": "layer.requiem.soul_type.name",
+  "missing_name": "layer.requiem.soul_type.missing_origin.name",
+  "missing_description": "layer.requiem.soul_type.missing_origin.description",
+  "gui_title": {
+    "choose_origin": "layer.requiem.soul_type.choose_origin.name",
+    "view_origin": "layer.requiem.soul_type.view_origin.name"
+  }
+}

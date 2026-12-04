@@ -1,0 +1,21 @@
+{
+  "entity_types": [
+    "minecraft:player"
+  ],
+  "powers": [
+    "requiem:soul/soul_type",
+    "requiem:soul/form",
+    "requiem:soul/return_to_body",
+    "requiem:soul/suspended_death",
+    "requiem:soul/remnant_choice",
+    "requiem:soul/afterlife",
+    "requiem:soul/death_grip",
+    "requiem:demon/death_grip_rise",
+    "requiem:attrition/level",
+    "requiem:attrition/add",
+    "requiem:attrition/apply",
+    "requiem:attrition/fade",
+    "requiem:attrition/fading",
+    "requiem:attrition/keeper"
+  ]
+}

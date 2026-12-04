@@ -1,0 +1,63 @@
+{
+  "type": "apoli:function",
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:clear_effect",
+        "effect": "requiem:attrition"
+      },
+      {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:attrition/level",
+          "comparison": ">",
+          "compare_to": 0
+        },
+        "if_action": {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "requiem:attrition",
+            "duration": -1,
+            "amplifier": "resource(requiem:attrition/level) - 1",
+            "is_ambient": false,
+            "show_particles": false,
+            "show_icon": true
+          }
+        }
+      },
+      {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:possessing"
+        },
+        "if_action": {
+          "type": "apoli:action_on_entity_set",
+          "set": "requiem:demon/possession_vessel",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:clear_effect",
+                  "effect": "requiem:attrition"
+                }
+              },
+              {
+                "type": "apoli:transfer_effects",
+                "mode": "give",
+                "copy": true,
+                "effects": [
+                  "requiem:attrition"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "hidden": true
+}

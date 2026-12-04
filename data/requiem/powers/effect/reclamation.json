@@ -1,0 +1,110 @@
+{
+  "type": "apoli:multiple",
+  "mend": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "apoli:status_effect",
+      "effect": "requiem:reclamation",
+      "max_duration": 2
+    },
+    "rising_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:change_resource",
+          "resource": "requiem:attrition/fade",
+          "change": 0,
+          "operation": "set"
+        },
+        {
+          "type": "apoli:if_else_list",
+          "actions": [
+            {
+              "condition": {
+                "type": "apoli:status_effect",
+                "effect": "requiem:reclamation",
+                "min_amplifier": 0,
+                "max_amplifier": 0
+              },
+              "action": {
+                "type": "apoli:change_resource",
+                "resource": "requiem:attrition/level",
+                "change": -1,
+                "operation": "add"
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:status_effect",
+                "effect": "requiem:reclamation",
+                "min_amplifier": 1,
+                "max_amplifier": 1
+              },
+              "action": {
+                "type": "apoli:change_resource",
+                "resource": "requiem:attrition/level",
+                "change": -2,
+                "operation": "add"
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:status_effect",
+                "effect": "requiem:reclamation",
+                "min_amplifier": 2,
+                "max_amplifier": 2
+              },
+              "action": {
+                "type": "apoli:change_resource",
+                "resource": "requiem:attrition/level",
+                "change": -3,
+                "operation": "add"
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:status_effect",
+                "effect": "requiem:reclamation",
+                "min_amplifier": 3,
+                "max_amplifier": 3
+              },
+              "action": {
+                "type": "apoli:change_resource",
+                "resource": "requiem:attrition/level",
+                "change": -4,
+                "operation": "add"
+              }
+            }
+          ]
+        },
+        {
+          "type": "apoli:run_function",
+          "function": "requiem:attrition/apply"
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.amethyst_block.chime",
+          "volume": 1.0,
+          "pitch": 1.2,
+          "category": "players"
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:wax_off"
+          },
+          "count": 12,
+          "speed": 0.2,
+          "spread": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.5
+          },
+          "offset_y": 1.0
+        }
+      ]
+    }
+  },
+  "hidden": true
+}

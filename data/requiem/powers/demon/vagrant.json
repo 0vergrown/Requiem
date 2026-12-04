@@ -1,0 +1,420 @@
+{
+  "type": "apoli:multiple",
+  "awaken": {
+    "type": "apoli:cooldown",
+    "cooldown": 16
+  },
+  "awaken_shader": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/vagrant_awaken.json",
+    "toggleable": false,
+    "priority": 30,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:demon/vagrant_awaken",
+          "comparison": ">",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "flight": {
+    "type": "apoli:creative_flight",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "intangible": {
+    "type": "apoli:invulnerability",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    },
+    "damage_condition": {
+      "type": "apoli:out_of_world",
+      "inverted": true
+    }
+  },
+  "unseen": {
+    "type": "apoli:invisibility",
+    "render_armor": false,
+    "render_outline": false,
+    "render_held_items": false,
+    "bientity_condition": {
+      "type": "apoli:actor_condition",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "requiem:soul/form",
+        "comparison": "==",
+        "compare_to": 1,
+        "inverted": true
+      }
+    }
+  },
+  "ignored": {
+    "type": "apoli:mobs_ignore",
+    "provokable": false
+  },
+  "nameless": {
+    "type": "apoli:modify_label_render",
+    "render_mode": "hide_completely",
+    "bientity_condition": {
+      "type": "apoli:actor_condition",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "requiem:soul/form",
+        "comparison": "==",
+        "compare_to": 1,
+        "inverted": true
+      }
+    }
+  },
+  "tint": {
+    "type": "apoli:model_color",
+    "red": 0.55,
+    "green": 0.86,
+    "blue": 1.0,
+    "alpha": 0.58
+  },
+  "lit": {
+    "type": "apoli:emissive",
+    "luminance": 12,
+    "self_lit": true
+  },
+  "halo": {
+    "type": "apoli:self_glow",
+    "use_teams": false,
+    "red": 0.3,
+    "green": 0.78,
+    "blue": 1.0,
+    "bientity_condition": {
+      "type": "apoli:target_condition",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "requiem:soul/form",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    }
+  },
+  "aura": {
+    "type": "apoli:particle",
+    "particle": {
+      "type": "minecraft:soul"
+    },
+    "frequency": 9,
+    "count": 1,
+    "speed": 0.01,
+    "spread": {
+      "x": 0.3,
+      "y": 0.7,
+      "z": 0.3
+    },
+    "offset_y": 0.9,
+    "visible_while_invisible": true,
+    "bientity_condition": {
+      "type": "apoli:target_condition",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "requiem:soul/form",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "darkvision": {
+    "type": "apoli:night_vision",
+    "strength": 0.6,
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "ethereal_shader": {
+    "type": "apoli:shader",
+    "shader": "requiem:shaders/post/vagrant.json",
+    "priority": 10,
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "veil": {
+    "type": "apoli:overlay",
+    "texture": "requiem:textures/misc/vagrant_vignette.png",
+    "strength": 0.65,
+    "red": 0.62,
+    "green": 0.9,
+    "blue": 1.0,
+    "draw_phase": "below_hud",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "hud_vagrant": {
+    "type": "apoli:status_bar_texture",
+    "priority": 10,
+    "texture_map": {
+      "hud/heart/container": "requiem:hud/blank",
+      "hud/heart/container_blinking": "requiem:hud/blank",
+      "hud/heart/container_hardcore": "requiem:hud/blank",
+      "hud/heart/container_hardcore_blinking": "requiem:hud/blank",
+      "hud/heart/full": "requiem:hud/blank",
+      "hud/heart/full_blinking": "requiem:hud/blank",
+      "hud/heart/half": "requiem:hud/blank",
+      "hud/heart/half_blinking": "requiem:hud/blank",
+      "hud/heart/hardcore_full": "requiem:hud/blank",
+      "hud/heart/hardcore_full_blinking": "requiem:hud/blank",
+      "hud/heart/hardcore_half": "requiem:hud/blank",
+      "hud/heart/hardcore_half_blinking": "requiem:hud/blank",
+      "hud/heart/absorbing_full": "requiem:hud/blank",
+      "hud/heart/absorbing_full_blinking": "requiem:hud/blank",
+      "hud/heart/absorbing_half": "requiem:hud/blank",
+      "hud/heart/absorbing_half_blinking": "requiem:hud/blank",
+      "hud/heart/absorbing_hardcore_full": "requiem:hud/blank",
+      "hud/heart/absorbing_hardcore_full_blinking": "requiem:hud/blank",
+      "hud/heart/absorbing_hardcore_half": "requiem:hud/blank",
+      "hud/heart/absorbing_hardcore_half_blinking": "requiem:hud/blank",
+      "hud/heart/frozen_full": "requiem:hud/blank",
+      "hud/heart/frozen_full_blinking": "requiem:hud/blank",
+      "hud/heart/frozen_half": "requiem:hud/blank",
+      "hud/heart/frozen_half_blinking": "requiem:hud/blank",
+      "hud/heart/frozen_hardcore_full": "requiem:hud/blank",
+      "hud/heart/frozen_hardcore_full_blinking": "requiem:hud/blank",
+      "hud/heart/frozen_hardcore_half": "requiem:hud/blank",
+      "hud/heart/frozen_hardcore_half_blinking": "requiem:hud/blank",
+      "hud/heart/poisoned_full": "requiem:hud/blank",
+      "hud/heart/poisoned_full_blinking": "requiem:hud/blank",
+      "hud/heart/poisoned_half": "requiem:hud/blank",
+      "hud/heart/poisoned_half_blinking": "requiem:hud/blank",
+      "hud/heart/poisoned_hardcore_full": "requiem:hud/blank",
+      "hud/heart/poisoned_hardcore_full_blinking": "requiem:hud/blank",
+      "hud/heart/poisoned_hardcore_half": "requiem:hud/blank",
+      "hud/heart/poisoned_hardcore_half_blinking": "requiem:hud/blank",
+      "hud/heart/withered_full": "requiem:hud/blank",
+      "hud/heart/withered_full_blinking": "requiem:hud/blank",
+      "hud/heart/withered_half": "requiem:hud/blank",
+      "hud/heart/withered_half_blinking": "requiem:hud/blank",
+      "hud/heart/withered_hardcore_full": "requiem:hud/blank",
+      "hud/heart/withered_hardcore_full_blinking": "requiem:hud/blank",
+      "hud/heart/withered_hardcore_half": "requiem:hud/blank",
+      "hud/heart/withered_hardcore_half_blinking": "requiem:hud/blank",
+      "hud/armor_empty": "requiem:hud/blank",
+      "hud/armor_half": "requiem:hud/blank",
+      "hud/armor_full": "requiem:hud/blank",
+      "hud/food_empty": "requiem:hud/blank",
+      "hud/food_half": "requiem:hud/blank",
+      "hud/food_full": "requiem:hud/blank",
+      "hud/food_empty_hunger": "requiem:hud/blank",
+      "hud/food_half_hunger": "requiem:hud/blank",
+      "hud/food_full_hunger": "requiem:hud/blank",
+      "hud/air": "requiem:hud/blank",
+      "hud/air_bursting": "requiem:hud/blank"
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "hud_host": {
+    "type": "apoli:status_bar_texture",
+    "priority": 10,
+    "texture_map": {
+      "hud/food_empty": "requiem:hud/blank",
+      "hud/food_half": "requiem:hud/blank",
+      "hud/food_full": "requiem:hud/blank",
+      "hud/food_empty_hunger": "requiem:hud/blank",
+      "hud/food_half_hunger": "requiem:hud/blank",
+      "hud/food_full_hunger": "requiem:hud/blank",
+      "hud/air": "requiem:hud/blank",
+      "hud/air_bursting": "requiem:hud/blank"
+    },
+    "condition": {
+      "type": "apoli:possessing"
+    }
+  },
+  "focus": {
+    "type": "apoli:status_bar_texture",
+    "priority": 20,
+    "texture_map": {
+      "hud/crosshair": "requiem:hud/possession_crosshair"
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        },
+        {
+          "type": "apoli:raycast",
+          "distance": 5,
+          "entity": true,
+          "block": true,
+          "hit_bientity_condition": {
+            "type": "apoli:target_condition",
+            "condition": {
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:living"
+                },
+                {
+                  "type": "apoli:entity_type",
+                  "entity_type": "minecraft:player",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:entity_type",
+                  "entity_type": "minecraft:armor_stand",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:entity_type",
+                  "entity_type": "#requiem:possession/possession_blacklist",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:health",
+                  "comparison": ">",
+                  "compare_to": 0
+                },
+                {
+                  "type": "apoli:possessed",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:or",
+                  "conditions": [
+                    {
+                      "type": "apoli:gamerule",
+                      "gamerule": "requiem:soulless_possession_only",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:entity_type",
+                      "entity_type": "#requiem:possession/possessables"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "fasting": {
+    "type": "apoli:modify_exhaustion",
+    "modifier": {
+      "operation": "multiply_total",
+      "value": -1
+    }
+  },
+  "restless": {
+    "type": "apoli:disable_regen",
+    "condition": {
+      "type": "apoli:possessing"
+    }
+  },
+  "empty_handed": {
+    "type": "apoli:prevent_item_pickup",
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:inventory/item_users"
+        }
+      },
+      "inverted": true
+    }
+  },
+  "handless": {
+    "type": "apoli:prevent_item_use",
+    "condition": {
+      "type": "apoli:possessing",
+      "bientity_condition": {
+        "type": "apoli:target_condition",
+        "condition": {
+          "type": "apoli:entity_type",
+          "entity_type": "#requiem:inventory/item_users"
+        }
+      },
+      "inverted": true
+    }
+  },
+  "intangible_touch": {
+    "type": "apoli:prevent_block_selection",
+    "block_condition": {
+      "type": "apoli:in_tag",
+      "tag": "requiem:soul_interactable",
+      "inverted": true
+    },
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "passing_gaze": {
+    "type": "apoli:prevent_entity_selection",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "soundless": {
+    "type": "apoli:prevent_game_event",
+    "tag": "minecraft:vibrations",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "sleepless": {
+    "type": "apoli:prevent_sleep",
+    "message": {
+      "translate": "requiem.vagrant.sleep_fail"
+    }
+  },
+  "hushed": {
+    "type": "apoli:replace_sound_emission",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    },
+    "sounds": {
+      "minecraft:block\\..*\\.(step|fall)": "minecraft:empty",
+      "minecraft:entity\\.(player|generic)\\..*": "minecraft:empty"
+    }
+  },
+  "drifting": {
+    "type": "apoli:prevent_entity_collision",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "weightless": {
+    "type": "apoli:ignore_fluid",
+    "condition": {
+      "type": "apoli:possessing",
+      "inverted": true
+    }
+  },
+  "hidden": true
+}

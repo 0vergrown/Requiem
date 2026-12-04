@@ -1,0 +1,640 @@
+{
+  "type": "apoli:multiple",
+  "dialogue": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 5,
+    "start_value": 0
+  },
+  "menu": {
+    "type": "apoli:gui",
+    "width": 300,
+    "height": 160,
+    "show_inventory": false,
+    "show_vanilla_background": false,
+    "memory": false,
+    "pause_game": false,
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "requiem:soul/suspended_death_pending",
+      "comparison": "==",
+      "compare_to": 1
+    },
+    "elements": [
+      {
+        "type": "apoli:text",
+        "text": {
+          "translate": "gui.requiem.remnant_choice.introduction.text"
+        },
+        "color": "#FFFFFF",
+        "shadow": false,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 10,
+        "y": 40,
+        "width": 300,
+        "height": 18,
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      },
+      {
+        "type": "apoli:text",
+        "text": {
+          "translate": "gui.requiem.remnant_choice.explanation.text"
+        },
+        "color": "#FFFFFF",
+        "shadow": false,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 10,
+        "y": 40,
+        "width": 300,
+        "height": 36,
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 1
+        }
+      },
+      {
+        "type": "apoli:text",
+        "text": {
+          "translate": "gui.requiem.remnant_choice.interested.text"
+        },
+        "color": "#FFFFFF",
+        "shadow": false,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 10,
+        "y": 40,
+        "width": 300,
+        "height": 45,
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      },
+      {
+        "type": "apoli:text",
+        "text": {
+          "translate": "gui.requiem.remnant_choice.disinterested.text"
+        },
+        "color": "#FFFFFF",
+        "shadow": false,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 10,
+        "y": 40,
+        "width": 300,
+        "height": 27,
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 3
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.introduction.explain"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 74,
+        "width": 107,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 1,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.introduction.yes"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 91,
+        "width": 149,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 2,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.introduction.no"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 108,
+        "width": 209,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 3,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.explanation.ok"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 92,
+        "width": 49,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 0,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 1
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.interested.confirm"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 101,
+        "width": 115,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 4,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.interested.doubt"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 118,
+        "width": 121,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 0,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.disinterested.confirm"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 83,
+        "width": 115,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 5,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 3
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "hover_texture_location": "requiem:textures/gui/remnant_choice/arrow.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.disinterested.doubt"
+        },
+        "text_color": "#A0A0A0",
+        "hover_text_color": "#E0E044",
+        "text_shadow": false,
+        "text_align": "left",
+        "text_x": 21,
+        "text_y": 4,
+        "relative_to": "screen",
+        "anchor": "top_left",
+        "x": 4,
+        "y": 100,
+        "width": 121,
+        "height": 16,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 0,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 3
+        }
+      },
+      {
+        "type": "apoli:text",
+        "text": {
+          "translate": "gui.requiem.remnant_choice.very_interested.text"
+        },
+        "color": "#FFFFFF",
+        "shadow": true,
+        "relative_to": "screen",
+        "anchor": "top",
+        "y": 80,
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 4
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.very_interested.final_confirm"
+        },
+        "text_color": "#FFFFFF",
+        "hover_text_color": "#FFFFA0",
+        "relative_to": "screen",
+        "anchor": "top",
+        "x": -80,
+        "y": 136,
+        "width": 150,
+        "height": 20,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/soul_type",
+              "change": 2,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/suspended_death_pending",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/remnant_choice_dialogue",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:grant_advancement",
+              "advancement": "requiem:root"
+            },
+            {
+              "type": "apoli:grant_advancement",
+              "advancement": "requiem:the_choice"
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:block.respawn_anchor.deplete",
+              "volume": 0.8,
+              "pitch": 0.6,
+              "category": "players"
+            },
+            {
+              "type": "apoli:delay",
+              "ticks": 2,
+              "action": {
+                "type": "apoli:damage",
+                "amount": 1000000,
+                "damage_type": "requiem:suspended_death"
+              }
+            }
+          ]
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 4
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.very_interested.final_doubt"
+        },
+        "text_color": "#FFFFFF",
+        "hover_text_color": "#FFFFA0",
+        "relative_to": "screen",
+        "anchor": "top",
+        "x": 80,
+        "y": 136,
+        "width": 150,
+        "height": 20,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 2,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 4
+        }
+      },
+      {
+        "type": "apoli:text",
+        "text": {
+          "translate": "gui.requiem.remnant_choice.very_disinterested.text"
+        },
+        "color": "#FFFFFF",
+        "shadow": true,
+        "relative_to": "screen",
+        "anchor": "top",
+        "y": 80,
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 5
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.very_disinterested.final_confirm"
+        },
+        "text_color": "#FFFFFF",
+        "hover_text_color": "#FFFFA0",
+        "relative_to": "screen",
+        "anchor": "top",
+        "x": -80,
+        "y": 136,
+        "width": 150,
+        "height": 20,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/soul_type",
+              "change": 1,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/suspended_death_pending",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:change_resource",
+              "resource": "requiem:soul/remnant_choice_dialogue",
+              "change": 0,
+              "operation": "set"
+            },
+            {
+              "type": "apoli:grant_advancement",
+              "advancement": "requiem:root"
+            },
+            {
+              "type": "apoli:grant_advancement",
+              "advancement": "requiem:the_choice"
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:block.respawn_anchor.deplete",
+              "volume": 0.8,
+              "pitch": 1.4,
+              "category": "players"
+            },
+            {
+              "type": "apoli:delay",
+              "ticks": 2,
+              "action": {
+                "type": "apoli:damage",
+                "amount": 1000000,
+                "damage_type": "requiem:suspended_death"
+              }
+            }
+          ]
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 5
+        }
+      },
+      {
+        "type": "apoli:button",
+        "texture_location": "requiem:textures/gui/remnant_choice/blank.png",
+        "texture_width": 16,
+        "texture_height": 16,
+        "text": {
+          "translate": "gui.requiem.remnant_choice.very_disinterested.final_doubt"
+        },
+        "text_color": "#FFFFFF",
+        "hover_text_color": "#FFFFA0",
+        "relative_to": "screen",
+        "anchor": "top",
+        "x": 80,
+        "y": 136,
+        "width": 150,
+        "height": 20,
+        "cooldown": 4,
+        "action_on_press": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "change": 3,
+          "operation": "set"
+        },
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "==",
+          "compare_to": 5
+        }
+      },
+      {
+        "type": "apoli:text",
+        "text": {
+          "translate": "gui.requiem.remnant_choice.instructions"
+        },
+        "color": "#808080",
+        "shadow": false,
+        "relative_to": "screen",
+        "anchor": "bottom",
+        "y": -21,
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/remnant_choice_dialogue",
+          "comparison": "<=",
+          "compare_to": 3
+        }
+      }
+    ]
+  },
+  "hidden": true
+}

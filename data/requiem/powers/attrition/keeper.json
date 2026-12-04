@@ -1,0 +1,25 @@
+{
+  "type": "apoli:action_over_time",
+  "interval": 40,
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:resource",
+        "resource": "requiem:attrition/level",
+        "comparison": ">",
+        "compare_to": 0
+      },
+      {
+        "type": "apoli:status_effect",
+        "effect": "requiem:attrition",
+        "inverted": true
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "apoli:run_function",
+    "function": "requiem:attrition/apply"
+  },
+  "hidden": true
+}

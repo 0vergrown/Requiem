@@ -1,0 +1,34 @@
+{
+  "type": "apoli:action_on_callback",
+  "load_condition": {
+    "type": "apoli:mod_loaded",
+    "mod": "origins"
+  },
+  "entity_action_gained": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:change_resource",
+        "resource": "requiem:soul/soul_type",
+        "change": 2,
+        "operation": "set"
+      },
+      {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/suspended_death_pending",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        "if_action": {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/suspended_death_pending",
+          "change": 0,
+          "operation": "set"
+        }
+      }
+    ]
+  },
+  "hidden": true
+}

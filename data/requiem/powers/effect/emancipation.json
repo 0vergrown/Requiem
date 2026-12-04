@@ -1,0 +1,87 @@
+{
+  "type": "apoli:multiple",
+  "fracture": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.requiem.dissociation"
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:entity_type",
+          "entity_type": "minecraft:player"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/soul_type",
+          "comparison": "==",
+          "compare_to": 2
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "requiem:soul/form",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:gamerule",
+            "gamerule": "requiem:possession_keep_inventory",
+            "comparison": "==",
+            "compare_to": 0
+          },
+          "if_action": {
+            "type": "apoli:drop_inventory",
+            "throw_randomly": true
+          }
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "count": 40,
+          "speed": 0.08,
+          "spread": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          },
+          "offset_y": 1.0
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:particle.soul_escape",
+          "volume": 1.5,
+          "pitch": 0.5,
+          "category": "players"
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.allay.death",
+          "volume": 0.8,
+          "pitch": 0.5,
+          "category": "players"
+        },
+        {
+          "type": "apoli:change_resource",
+          "resource": "requiem:soul/form",
+          "change": 1,
+          "operation": "set"
+        },
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "requiem:demon/vagrant_awaken"
+        }
+      ]
+    }
+  },
+  "hidden": true
+}
