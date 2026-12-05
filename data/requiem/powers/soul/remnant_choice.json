@@ -14,6 +14,8 @@
     "show_vanilla_background": false,
     "memory": false,
     "pause_game": false,
+    "open_with_key": false,
+    "closeable": false,
     "condition": {
       "type": "apoli:resource",
       "resource": "requiem:soul/suspended_death_pending",
@@ -419,6 +421,10 @@
           "type": "apoli:and",
           "actions": [
             {
+              "type": "apoli:close_gui",
+              "gui": "requiem:soul/remnant_choice_menu"
+            },
+            {
               "type": "apoli:change_resource",
               "resource": "requiem:soul/soul_type",
               "change": 2,
@@ -536,6 +542,10 @@
         "action_on_press": {
           "type": "apoli:and",
           "actions": [
+            {
+              "type": "apoli:close_gui",
+              "gui": "requiem:soul/remnant_choice_menu"
+            },
             {
               "type": "apoli:change_resource",
               "resource": "requiem:soul/soul_type",

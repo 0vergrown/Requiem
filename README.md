@@ -7,14 +7,14 @@ Origins is optional. With it installed, players pick their soul type from a Soul
 ## Requirements
 
 - Minecraft 1.20.1 or 1.21.1, on Fabric or NeoForge
-- Apoli 1.146.0 or newer
+- Apoli 1.147.0 or newer
 - Origins, only for the Soul Type layer
 
 Put the folder, or a zip of it, in the world's `datapacks` folder. The menu art, effect icons, overlays and shaders are in the pack's `assets` folder, and Apoli sends them to every player who joins, so nobody has to install a resource pack.
 
 ## The first death
 
-When a player who hasn't picked a soul type would die, the death is held back. Time stops around them, mobs stop attacking, and the mod's remnant choice dialogue appears: plain text over the dimmed world, with the choices listed below it and an arrow next to the selected one. Hover a choice or move with the arrow keys, then click or press Enter. Choosing an ordinary life gives a normal death and a mortal soul. Choosing to become a demon makes them die and come back on the spot as a ghost.
+When a player who hasn't picked a soul type would die, the death is held back. Time stops around them, mobs stop attacking, and the mod's remnant choice dialogue appears: plain text over the dimmed world, with the choices listed below it and an arrow next to the selected one. Hover a choice or move with the arrow keys, then click or press Enter. Esc doesn't close the dialogue, so the player has to answer it. Choosing an ordinary life gives a normal death and a mortal soul. Choosing to become a demon makes them die and come back on the spot as a ghost.
 
 The choice is stored in the resource `requiem:soul/soul_type`, where 0 is undecided, 1 is mortal and 2 is demon. An operator can change it at any time:
 
